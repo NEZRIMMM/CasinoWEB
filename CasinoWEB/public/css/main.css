@@ -1,0 +1,880 @@
+/* ========================================
+   ULTIMATE WEB CASINO - MAIN STYLES
+   ======================================== */
+
+/* CSS Variables for theming */
+:root {
+    /* Casino Color Palette */
+    --primary-gold: #FFD700;
+    --primary-red: #DC143C;
+    --primary-black: #1a1a1a;
+    --primary-white: #ffffff;
+    
+    /* Background Colors */
+    --bg-dark: #0a0a0a;
+    --bg-darker: #050505;
+    --bg-card: #1a1a1a;
+    --bg-modal: rgba(0, 0, 0, 0.95);
+    
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #888888;
+    --text-gold: #FFD700;
+    
+    /* Accent Colors */
+    --accent-green: #00ff88;
+    --accent-blue: #00aaff;
+    --accent-purple: #8866ff;
+    --accent-orange: #ff8800;
+    
+    /* VIP Colors */
+    --vip-bronze: #CD7F32;
+    --vip-silver: #C0C0C0;
+    --vip-gold: #FFD700;
+    --vip-platinum: #E5E4E2;
+    --vip-diamond: #B9F2FF;
+    --vip-elite: #9966CC;
+    --vip-royal: #800080;
+    
+    /* Shadows and Effects */
+    --shadow-glow: 0 0 20px rgba(255, 215, 0, 0.3);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.8);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 20px;
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, var(--bg-darker) 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffed4a;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', monospace;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.2;
+}
+
+h1 { font-size: 3rem; font-weight: 900; }
+h2 { font-size: 2.5rem; font-weight: 700; }
+h3 { font-size: 2rem; font-weight: 700; }
+h4 { font-size: 1.5rem; font-weight: 700; }
+h5 { font-size: 1.25rem; font-weight: 700; }
+h6 { font-size: 1rem; font-weight: 700; }
+
+.glowing-text {
+    color: var(--primary-gold);
+    text-shadow: 
+        0 0 10px var(--primary-gold),
+        0 0 20px var(--primary-gold),
+        0 0 30px var(--primary-gold);
+    animation: glow-pulse 2s ease-in-out infinite alternate;
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #1a1a1a, #2d2d2d, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: loading-bg 3s ease-in-out infinite;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.casino-logo h1 {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-xl);
+    animation: float 3s ease-in-out infinite;
+}
+
+.loading-spinner {
+    margin: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.spinner-coin {
+    font-size: 4rem;
+    animation: coin-spin 1s linear infinite;
+    display: inline-block;
+}
+
+.loading-text {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-lg);
+    animation: fade-in-out 1.5s ease-in-out infinite alternate;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.hidden { display: none !important; }
+.visible { display: block !important; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.font-bold { font-weight: bold; }
+.font-light { font-weight: 300; }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-icon {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-gold), #ffed4a);
+    color: var(--primary-black);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    background: linear-gradient(45deg, #ffed4a, var(--primary-gold));
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, var(--bg-card), #333333);
+    color: var(--text-primary);
+    border: 2px solid var(--primary-gold);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(45deg, #333333, var(--bg-card));
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn-icon {
+    padding: var(--spacing-sm);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    position: relative;
+}
+
+.btn-icon:hover {
+    background: var(--primary-gold);
+    color: var(--primary-black);
+    transform: scale(1.1);
+}
+
+/* Button ripple effect */
+.btn-primary::before,
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transition: all 0.6s;
+    transform: translate(-50%, -50%);
+}
+
+.btn-primary:active::before,
+.btn-secondary:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================
+   MODALS
+   ======================================== */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+    animation: modal-fade-in var(--transition-normal);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--bg-card) 0%, #2a2a2a 100%);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    border: 2px solid var(--primary-gold);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modal-slide-up var(--transition-normal);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-gold);
+}
+
+.modal-header h2 {
+    color: var(--primary-gold);
+    margin: 0;
+}
+
+.close {
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.close:hover {
+    color: var(--primary-red);
+}
+
+/* ========================================
+   AUTHENTICATION FORMS
+   ======================================== */
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: var(--spacing-xl);
+    border-bottom: 2px solid #333;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: var(--spacing-md);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.tab-btn.active {
+    color: var(--primary-gold);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-gold);
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group i {
+    position: absolute;
+    left: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 2;
+}
+
+.form-group input {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 3rem;
+    background: #333;
+    border: 2px solid #555;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.demo-access {
+    margin-top: var(--spacing-xl);
+    text-align: center;
+}
+
+.demo-access hr {
+    border: none;
+    height: 2px;
+    background: #333;
+    margin: var(--spacing-lg) 0;
+}
+
+.demo-access p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========================================
+   MAIN CASINO INTERFACE
+   ======================================== */
+
+.casino-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.casino-header {
+    background: linear-gradient(90deg, var(--bg-darker) 0%, var(--bg-card) 50%, var(--bg-darker) 100%);
+    border-bottom: 3px solid var(--primary-gold);
+    padding: var(--spacing-lg) 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xl);
+}
+
+.casino-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: 0;
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, var(--primary-gold), #ffed4a, var(--primary-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-icon {
+    animation: rotate-glow 3s ease-in-out infinite;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.player-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid #333;
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.stat-item i {
+    color: var(--primary-gold);
+}
+
+.vip-tier {
+    background: linear-gradient(45deg, var(--vip-bronze), var(--vip-gold));
+    color: var(--primary-black);
+    border-color: var(--primary-gold);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.notification-btn {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--primary-red);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Navigation */
+.main-nav {
+    background: var(--bg-card);
+    border-bottom: 2px solid #333;
+    padding: 0;
+    position: sticky;
+    top: 80px;
+    z-index: 999;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.nav-container::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    position: relative;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    color: var(--primary-gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.nav-btn.active {
+    color: var(--primary-gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-gold);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    width: 100%;
+}
+
+.content-section {
+    display: none;
+    animation: section-fade-in var(--transition-normal);
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xxl);
+}
+
+.section-header h2 {
+    color: var(--primary-gold);
+    margin-bottom: var(--spacing-md);
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   GAME CARDS & GRID
+   ======================================== */
+
+.featured-games {
+    margin-bottom: var(--spacing-xxl);
+}
+
+.featured-games h3 {
+    text-align: center;
+    color: var(--primary-gold);
+    margin-bottom: var(--spacing-xl);
+    font-size: 2rem;
+}
+
+.game-carousel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    justify-items: center;
+}
+
+.game-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, #2a2a2a 100%);
+    border: 2px solid #333;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    min-width: 250px;
+    max-width: 350px;
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transition: left 0.6s;
+}
+
+.game-card:hover::before {
+    left: 100%;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), var(--shadow-glow);
+}
+
+.game-card.featured {
+    border: 3px solid var(--primary-gold);
+    background: linear-gradient(135deg, #2a2a2a 0%, var(--bg-card) 100%);
+}
+
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-lg);
+    display: block;
+    animation: icon-float 3s ease-in-out infinite;
+}
+
+.game-card h4,
+.game-card h5 {
+    color: var(--primary-gold);
+    margin-bottom: var(--spacing-md);
+}
+
+.game-card p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+    font-size: 0.95rem;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    font-size: 0.9rem;
+}
+
+.hot-badge,
+.new-badge,
+.premium-badge {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hot-badge {
+    background: linear-gradient(45deg, var(--primary-red), #ff6b6b);
+    color: white;
+}
+
+.new-badge {
+    background: linear-gradient(45deg, var(--accent-green), #51cf66);
+    color: white;
+}
+
+.premium-badge {
+    background: linear-gradient(45deg, var(--accent-purple), #9775fa);
+    color: white;
+}
+
+.play-btn {
+    background: linear-gradient(45deg, var(--primary-gold), #ffed4a);
+    color: var(--primary-black);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-weight: bold;
+    font-family: 'Orbitron', monospace;
+    transition: all var(--transition-fast);
+}
+
+.game-card:hover .play-btn {
+    background: linear-gradient(45deg, #ffed4a, var(--primary-gold));
+    transform: scale(1.05);
+}
+
+/* Games Grid */
+.games-grid {
+    margin-top: var(--spacing-xxl);
+}
+
+.games-grid h3 {
+    text-align: center;
+    color: var(--primary-gold);
+    margin-bottom: var(--spacing-xl);
+}
+
+.games-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxl);
+}
+
+.game-category h4 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--primary-gold);
+    display: inline-block;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+        padding: 0 var(--spacing-md);
+    }
+    
+    .casino-title {
+        font-size: 2rem;
+    }
+    
+    .player-stats {
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+        justify-content: center;
+    }
+    
+    .stat-item {
+        min-width: 100px;
+        font-size: 0.9rem;
+    }
+    
+    .main-content {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+    
+    .game-carousel {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--spacing-md);
+    }
+    
+    .modal-content {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-md);
+    }
+    
+    .nav-btn span {
+        display: none;
+    }
+    
+    .nav-btn {
+        min-width: 60px;
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .casino-title .title-text {
+        font-size: 1.5rem;
+    }
+    
+    .player-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .game-card {
+        min-width: 200px;
+        padding: var(--spacing-lg);
+    }
+    
+    .game-icon {
+        font-size: 3rem;
+    }
+}

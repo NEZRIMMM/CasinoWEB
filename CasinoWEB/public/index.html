@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ultimate Web Casino - 12 Amazing Games, VIP System, Daily Bonuses & More!">
+    <title>🎰 Ultimate Web Casino - Your Gaming Paradise! 🎰</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎰</text></svg>">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="casino-logo">
+                <h1 class="glowing-text">🎰 ULTIMATE CASINO 🎰</h1>
+                <div class="loading-spinner">
+                    <div class="spinner-coin">💰</div>
+                </div>
+                <p class="loading-text">Loading your gaming paradise...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎯 Enter the Casino</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Enter Casino
+                    </button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-username" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-confirm" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <!-- Demo Access -->
+                <div class="demo-access">
+                    <hr>
+                    <p>Or try our demo:</p>
+                    <button id="demo-login" class="btn-secondary">
+                        <i class="fas fa-play"></i>
+                        Play as Demo User
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Casino Interface -->
+    <div id="casino-main" class="casino-main hidden">
+        
+        <!-- Header -->
+        <header class="casino-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="casino-title">
+                        <span class="title-icon">🎰</span>
+                        <span class="title-text">ULTIMATE CASINO</span>
+                        <span class="title-icon">🎰</span>
+                    </h1>
+                </div>
+                
+                <div class="player-info">
+                    <div class="player-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-user"></i>
+                            <span id="username">Player</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-coins"></i>
+                            <span id="balance">$1,000.00</span>
+                        </div>
+                        <div class="stat-item vip-tier">
+                            <i class="fas fa-crown"></i>
+                            <span id="vip-level">Bronze</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-trophy"></i>
+                            <span id="total-wins">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button id="notification-btn" class="btn-icon notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">0</span>
+                        </button>
+                        <button id="settings-btn" class="btn-icon">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button id="logout-btn" class="btn-icon">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <button class="nav-btn active" data-section="lobby">
+                    <i class="fas fa-home"></i>
+                    <span>Lobby</span>
+                </button>
+                <button class="nav-btn" data-section="bonuses">
+                    <i class="fas fa-gift"></i>
+                    <span>Bonuses</span>
+                </button>
+                <button class="nav-btn" data-section="achievements">
+                    <i class="fas fa-trophy"></i>
+                    <span>Achievements</span>
+                </button>
+                <button class="nav-btn" data-section="vip">
+                    <i class="fas fa-crown"></i>
+                    <span>VIP Club</span>
+                </button>
+                <button class="nav-btn" data-section="leaderboard">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Leaderboard</span>
+                </button>
+                <button class="nav-btn" data-section="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Lobby Section -->
+            <section id="lobby" class="content-section active">
+                <div class="section-header">
+                    <h2>🎮 Game Lobby</h2>
+                    <p>Choose from 12 amazing casino games!</p>
+                </div>
+                
+                <!-- Featured Games -->
+                <div class="featured-games">
+                    <h3>🌟 Featured Games</h3>
+                    <div class="game-carousel">
+                        <div class="game-card featured" data-game="slots">
+                            <div class="game-icon">🎰</div>
+                            <h4>Enhanced Slots</h4>
+                            <p>WILD & BONUS features!</p>
+                            <div class="game-stats">
+                                <span>RTP: 96.5%</span>
+                                <span class="hot-badge">🔥 HOT</span>
+                            </div>
+                        </div>
+                        
+                        <div class="game-card featured" data-game="crash">
+                            <div class="game-icon">🚀</div>
+                            <h4>Crash</h4>
+                            <p>High-stakes multiplier action!</p>
+                            <div class="game-stats">
+                                <span>Max: 500x</span>
+                                <span class="new-badge">✨ NEW</span>
+                            </div>
+                        </div>
+                        
+                        <div class="game-card featured" data-game="poker">
+                            <div class="game-icon">🃏</div>
+                            <h4>Texas Hold'em</h4>
+                            <p>Professional poker experience</p>
+                            <div class="game-stats">
+                                <span>Tournament Style</span>
+                                <span class="premium-badge">💎 PREMIUM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Games Grid -->
+                <div class="games-grid">
+                    <h3>🎲 All Games</h3>
+                    <div class="games-container">
+                        
+                        <!-- Card Games -->
+                        <div class="game-category">
+                            <h4>🃏 Card Games</h4>
+                            <div class="game-grid">
+                                <div class="game-card" data-game="blackjack">
+                                    <div class="game-icon">🃏</div>
+                                    <h5>BlackJack</h5>
+                                    <p>Classic 21</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="poker">
+                                    <div class="game-icon">🎯</div>
+                                    <h5>Texas Hold'em</h5>
+                                    <p>Professional Poker</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="baccarat">
+                                    <div class="game-icon">🎭</div>
+                                    <h5>Baccarat</h5>
+                                    <p>High Stakes</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="war">
+                                    <div class="game-icon">⚔️</div>
+                                    <h5>War</h5>
+                                    <p>Card Battle</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slots & Reels -->
+                        <div class="game-category">
+                            <h4>🎰 Slots & Reels</h4>
+                            <div class="game-grid">
+                                <div class="game-card" data-game="slots">
+                                    <div class="game-icon">🎰</div>
+                                    <h5>Enhanced Slots</h5>
+                                    <p>WILD & BONUS</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="plinko">
+                                    <div class="game-icon">🏀</div>
+                                    <h5>Advanced Plinko</h5>
+                                    <p>Multi-Ball Physics</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wheel Games -->
+                        <div class="game-category">
+                            <h4>🎡 Wheel Games</h4>
+                            <div class="game-grid">
+                                <div class="game-card" data-game="roulette">
+                                    <div class="game-icon">🎡</div>
+                                    <h5>European Roulette</h5>
+                                    <p>37-Number Wheel</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="wheel-fortune">
+                                    <div class="game-icon">🎡</div>
+                                    <h5>Wheel of Fortune</h5>
+                                    <p>Spin & Win Big</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Numbers & Dice -->
+                        <div class="game-category">
+                            <h4>🎲 Numbers & Dice</h4>
+                            <div class="game-grid">
+                                <div class="game-card" data-game="dice">
+                                    <div class="game-icon">🎲</div>
+                                    <h5>Dice Game</h5>
+                                    <p>Roll for Fortune</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="keno">
+                                    <div class="game-icon">🎰</div>
+                                    <h5>Keno Lottery</h5>
+                                    <p>Pick Your Numbers</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modern Games -->
+                        <div class="game-category">
+                            <h4>🚀 Modern Games</h4>
+                            <div class="game-grid">
+                                <div class="game-card" data-game="crash">
+                                    <div class="game-icon">🚀</div>
+                                    <h5>Crash</h5>
+                                    <p>Multiplier Madness</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                                <div class="game-card" data-game="coinflip">
+                                    <div class="game-icon">🪙</div>
+                                    <h5>Coin Flip</h5>
+                                    <p>Heads or Tails</p>
+                                    <div class="play-btn">Play Now</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bonuses Section -->
+            <section id="bonuses" class="content-section">
+                <div class="section-header">
+                    <h2>🎁 Daily Bonuses & Rewards</h2>
+                    <p>Claim your daily rewards and spin the lucky wheel!</p>
+                </div>
+                
+                <div class="bonus-grid">
+                    <div class="bonus-card daily-bonus">
+                        <h3>📅 Daily Login Bonus</h3>
+                        <div class="bonus-info">
+                            <div class="streak-counter">
+                                <span class="streak-number" id="daily-streak">0</span>
+                                <span class="streak-label">Day Streak</span>
+                            </div>
+                            <div class="bonus-amount">
+                                <span id="daily-bonus-amount">$50</span>
+                                <span class="bonus-label">Today's Reward</span>
+                            </div>
+                        </div>
+                        <button id="claim-daily-bonus" class="btn-primary">
+                            <i class="fas fa-gift"></i>
+                            Claim Daily Bonus
+                        </button>
+                        <div class="bonus-calendar" id="bonus-calendar"></div>
+                    </div>
+                    
+                    <div class="bonus-card hourly-wheel">
+                        <h3>🎡 Hourly Lucky Wheel</h3>
+                        <div class="wheel-container">
+                            <div class="lucky-wheel" id="lucky-wheel">
+                                <div class="wheel-pointer"></div>
+                                <div class="wheel-segments">
+                                    <!-- Wheel segments will be generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                        <button id="spin-wheel-btn" class="btn-secondary">
+                            <i class="fas fa-sync-alt"></i>
+                            Spin Wheel (Free!)
+                        </button>
+                        <div class="next-spin-time" id="next-spin-time"></div>
+                    </div>
+                </div>
+                
+                <div class="active-bonuses">
+                    <h3>✨ Active Bonuses</h3>
+                    <div id="active-bonuses-list" class="bonuses-list">
+                        <!-- Active bonuses will be populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other sections will be added as we continue... -->
+            <section id="achievements" class="content-section">
+                <div class="section-header">
+                    <h2>🏆 Achievements</h2>
+                    <p>Unlock rewards by completing challenges!</p>
+                </div>
+                <div id="achievements-container">
+                    <!-- Achievements will be loaded by JS -->
+                </div>
+            </section>
+
+            <section id="vip" class="content-section">
+                <div class="section-header">
+                    <h2>👑 VIP Club</h2>
+                    <p>Exclusive benefits for our valued players</p>
+                </div>
+                <div id="vip-container">
+                    <!-- VIP content will be loaded by JS -->
+                </div>
+            </section>
+
+            <section id="leaderboard" class="content-section">
+                <div class="section-header">
+                    <h2>📊 Leaderboard</h2>
+                    <p>See how you rank against other players</p>
+                </div>
+                <div id="leaderboard-container">
+                    <!-- Leaderboard will be loaded by JS -->
+                </div>
+            </section>
+
+            <section id="profile" class="content-section">
+                <div class="section-header">
+                    <h2>👤 Player Profile</h2>
+                    <p>Your gaming statistics and preferences</p>
+                </div>
+                <div id="profile-container">
+                    <!-- Profile will be loaded by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Game Modal for playing games -->
+    <div id="game-modal" class="modal game-modal">
+        <div class="modal-content game-modal-content">
+            <div class="modal-header">
+                <h2 id="game-title">Game</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="game-container">
+                    <!-- Individual games will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification-container" class="notification-container">
+        <!-- Notifications will be inserted here by JS -->
+    </div>
+
+    <!-- Achievement Unlock Modal -->
+    <div id="achievement-modal" class="modal achievement-modal">
+        <div class="achievement-modal-content">
+            <div class="achievement-celebration">
+                <div class="achievement-icon">🏆</div>
+                <h2>Achievement Unlocked!</h2>
+                <div class="achievement-details">
+                    <h3 id="achievement-name">Achievement Name</h3>
+                    <p id="achievement-description">Achievement description</p>
+                    <div class="achievement-reward">
+                        <span>Reward: $<span id="achievement-reward">0</span></span>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="closeAchievementModal()">
+                    <i class="fas fa-check"></i>
+                    Awesome!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Main Application -->
+    <script src="js/app.js"></script>
+    
+    <!-- Game Engines -->
+    <script src="js/games/blackjack.js"></script>
+    
+    <!-- Future game engines will be added here -->
+    <!-- <script src="js/games/poker.js"></script> -->
+    <!-- <script src="js/games/roulette.js"></script> -->
+    <!-- <script src="js/games/slots.js"></script> -->
+</body>
+</html>

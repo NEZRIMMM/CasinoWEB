@@ -1,0 +1,766 @@
+/* ========================================
+   CASINO GAMES - SPECIFIC STYLES
+   ======================================== */
+
+/* ========================================
+   GAME INTERFACE COMMON STYLES
+   ======================================== */
+
+.game-interface {
+    padding: var(--spacing-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 2px solid #333;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-gold);
+}
+
+.game-info h3 {
+    color: var(--primary-gold);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.balance {
+    color: var(--text-secondary);
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+}
+
+.game-stats {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: var(--radius-md);
+    min-width: 60px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.stat-item > span:last-child {
+    font-family: 'Orbitron', monospace;
+    font-weight: bold;
+    color: var(--primary-gold);
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   BLACKJACK SPECIFIC STYLES
+   ======================================== */
+
+.blackjack-game {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.game-area {
+    background: linear-gradient(135deg, #0f4c3a 0%, #1a5a47 50%, #0f4c3a 100%);
+    border: 3px solid var(--primary-gold);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 215, 0, 0.1) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.dealer-section,
+.player-section {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    position: relative;
+    z-index: 1;
+}
+
+.player-info {
+    text-align: center;
+    min-width: 100px;
+}
+
+.player-info h4 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.2rem;
+}
+
+.hand-value {
+    display: inline-block;
+    background: var(--bg-card);
+    color: var(--primary-gold);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-family: 'Orbitron', monospace;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border: 2px solid #333;
+    min-width: 60px;
+    transition: all var(--transition-fast);
+}
+
+.hand-value.bust {
+    background: var(--primary-red);
+    color: white;
+    animation: error-pulse 0.5s ease-in-out;
+}
+
+.hand-value.twenty-one {
+    background: var(--accent-green);
+    color: white;
+    animation: success-pulse 0.5s ease-in-out;
+}
+
+@keyframes error-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes success-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.hand {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    min-height: 120px;
+    align-items: center;
+}
+
+/* ========================================
+   PLAYING CARDS
+   ======================================== */
+
+.card {
+    width: 80px;
+    height: 112px;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 2px solid #333;
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: translateY(-5px) rotateY(5deg);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.card.card-dealing {
+    transform: translateX(-200px) translateY(-100px) rotate(-45deg);
+    opacity: 0;
+    animation: card-deal 0.6s ease-out forwards;
+}
+
+.card.card-revealing {
+    animation: card-flip 0.8s ease-in-out;
+}
+
+.card.hidden {
+    background: var(--primary-red);
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-xs);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.card-inner.red {
+    color: var(--primary-red);
+}
+
+.card-inner.black {
+    color: #000;
+}
+
+.card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.card-corner.bottom-right {
+    transform: rotate(180deg);
+    align-self: flex-end;
+}
+
+.card-rank {
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Arial', sans-serif;
+}
+
+.card-suit {
+    font-size: 0.8rem;
+}
+
+.card-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.card-suit-large {
+    font-size: 2rem;
+}
+
+.card-back {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--primary-red), #cc1133);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-pattern {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.7);
+    animation: card-pattern-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes card-pattern-glow {
+    0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+}
+
+/* ========================================
+   GAME MESSAGES
+   ======================================== */
+
+.game-messages {
+    text-align: center;
+    padding: var(--spacing-md) 0;
+}
+
+.game-message {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    background: rgba(0, 0, 0, 0.7);
+    display: inline-block;
+    min-width: 200px;
+    transition: all var(--transition-fast);
+}
+
+.game-message.info {
+    color: var(--text-primary);
+    border: 2px solid var(--primary-gold);
+}
+
+.game-message.success {
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    background: rgba(0, 255, 136, 0.1);
+    animation: success-glow 0.5s ease-in-out;
+}
+
+.game-message.error {
+    color: var(--primary-red);
+    border: 2px solid var(--primary-red);
+    background: rgba(220, 20, 60, 0.1);
+    animation: error-glow 0.5s ease-in-out;
+}
+
+@keyframes success-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.6); }
+}
+
+@keyframes error-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(220, 20, 60, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.6); }
+}
+
+/* ========================================
+   GAME CONTROLS
+   ======================================== */
+
+.game-controls {
+    background: var(--bg-darker);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-xl);
+    border: 2px solid #333;
+}
+
+.betting-section,
+.playing-section,
+.results-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.bet-chips {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chip-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 4px solid;
+    background: linear-gradient(145deg, #ffeb3b, #ff9800);
+    color: #333;
+    font-weight: bold;
+    font-family: 'Orbitron', monospace;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.chip-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.chip-btn:active {
+    transform: translateY(0) scale(0.95);
+}
+
+.chip-btn[data-amount="5"] {
+    border-color: #e91e63;
+    background: linear-gradient(145deg, #e91e63, #c2185b);
+    color: white;
+}
+
+.chip-btn[data-amount="10"] {
+    border-color: #2196f3;
+    background: linear-gradient(145deg, #2196f3, #1976d2);
+    color: white;
+}
+
+.chip-btn[data-amount="25"] {
+    border-color: #4caf50;
+    background: linear-gradient(145deg, #4caf50, #388e3c);
+    color: white;
+}
+
+.chip-btn[data-amount="50"] {
+    border-color: #9c27b0;
+    background: linear-gradient(145deg, #9c27b0, #7b1fa2);
+    color: white;
+}
+
+.chip-btn[data-amount="100"] {
+    border-color: #ff5722;
+    background: linear-gradient(145deg, #ff5722, #d84315);
+    color: white;
+}
+
+.current-bet {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-gold);
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--primary-gold);
+    min-width: 120px;
+    text-align: center;
+}
+
+.playing-section {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.playing-section button {
+    flex: 1;
+    min-width: 120px;
+    margin: var(--spacing-sm);
+}
+
+/* ========================================
+   RESULTS SECTION
+   ======================================== */
+
+.result-message {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.result-win,
+.result-loss,
+.result-push {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    border: 3px solid;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.result-win {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    animation: win-celebration 1s ease-out;
+}
+
+.result-loss {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+    animation: loss-feedback 0.5s ease-out;
+}
+
+.result-push {
+    border-color: var(--text-secondary);
+    color: var(--text-secondary);
+}
+
+@keyframes win-celebration {
+    0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+    50% { transform: scale(1.1) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes loss-feedback {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.result-win i,
+.result-loss i,
+.result-push i {
+    font-size: 3rem;
+}
+
+.result-win span,
+.result-loss span,
+.result-push span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Orbitron', monospace;
+}
+
+.amount {
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: 'Orbitron', monospace;
+}
+
+.final-scores {
+    display: flex;
+    gap: var(--spacing-xl);
+    font-size: 1.1rem;
+    margin-top: var(--spacing-md);
+}
+
+.final-scores div {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid #333;
+}
+
+/* ========================================
+   COMING SOON PLACEHOLDER
+   ======================================== */
+
+.coming-soon {
+    text-align: center;
+    padding: var(--spacing-xxl);
+    color: var(--text-secondary);
+}
+
+.coming-soon h3 {
+    color: var(--primary-gold);
+    margin-bottom: var(--spacing-lg);
+}
+
+.coming-soon .casino-icon {
+    animation: icon-float 3s ease-in-out infinite;
+    color: var(--primary-gold);
+}
+
+.demo-controls {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   SLOT MACHINE STYLES
+   ======================================== */
+
+.slot-machine {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    border: 4px solid var(--primary-gold);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.slot-reels {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-xl) 0;
+}
+
+.slot-reel {
+    width: 100px;
+    height: 150px;
+    background: #333;
+    border: 3px solid var(--primary-gold);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+}
+
+.reel-symbols {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s ease-out;
+}
+
+.slot-symbol {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background: linear-gradient(145deg, #444, #222);
+}
+
+.slot-spinning .reel-symbols {
+    animation: slot-spin 1s linear infinite;
+}
+
+/* ========================================
+   ROULETTE STYLES
+   ======================================== */
+
+.roulette-table {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.roulette-wheel {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #000 0deg 10deg,
+        #d20 10deg 20deg,
+        #000 20deg 30deg,
+        #d20 30deg 40deg
+    );
+    border: 5px solid var(--primary-gold);
+    position: relative;
+    cursor: pointer;
+}
+
+.roulette-ball {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.roulette-spinning .roulette-wheel {
+    animation: roulette-wheel-spin 4s ease-out;
+}
+
+.roulette-spinning .roulette-ball {
+    animation: roulette-ball-spin 4s ease-out;
+}
+
+/* ========================================
+   DICE STYLES
+   ======================================== */
+
+.dice-container {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    margin: var(--spacing-xl) 0;
+}
+
+.dice {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.dice:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.dice.rolling {
+    animation: dice-shake 0.5s ease-in-out infinite;
+}
+
+/* ========================================
+   RESPONSIVE GAME STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    .game-interface {
+        padding: var(--spacing-md);
+    }
+    
+    .game-area {
+        padding: var(--spacing-md);
+        min-height: 300px;
+    }
+    
+    .dealer-section,
+    .player-section {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .hand {
+        justify-content: center;
+        min-height: 80px;
+    }
+    
+    .card {
+        width: 60px;
+        height: 84px;
+    }
+    
+    .card-rank {
+        font-size: 0.8rem;
+    }
+    
+    .card-suit {
+        font-size: 0.6rem;
+    }
+    
+    .card-suit-large {
+        font-size: 1.5rem;
+    }
+    
+    .bet-chips {
+        gap: var(--spacing-sm);
+    }
+    
+    .chip-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 0.9rem;
+    }
+    
+    .playing-section {
+        flex-direction: column;
+    }
+    
+    .playing-section button {
+        margin: var(--spacing-xs);
+    }
+    
+    .game-stats {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 50px;
+        height: 70px;
+    }
+    
+    .chip-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 0.8rem;
+    }
+    
+    .hand-value {
+        font-size: 1.2rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+    
+    .game-message {
+        font-size: 1rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+}
